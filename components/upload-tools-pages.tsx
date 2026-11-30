@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiClient, type ProductReference } from "@/lib/api-client";
 import { useUploader, download } from "@/components/legacy-upload-pages";
+import { ParcelIssuesPanel } from "@/components/parcel-issues-panel";
 import { UploadFrame, StatusLine, UploadHistory, Instructions, NoteBox, smallNote, bOrange, bOrangeOff, bPrimary, bLink, bRedLink, req, RED } from "@/components/upload-kit";
 
 // Round 62 -- the legacy upload pages (Sample / Input Despatch, Target, Salesforce, Stockist, Product, Product Rate, Holiday, Leave) on the shared kit:
@@ -61,6 +62,7 @@ export function DespatchUploadPage({ toolKey }: { toolKey: "sample" | "input" })
       </div>
       <StatusLine r={up.result} err={up.err} extra={up.result && up.result.skipped > 0 ? <div style={smallNote}>{up.result.skipped} existing line(s) were left untouched (Only Insert).</div> : null} />
       <UploadHistory toolKey={toolKey} refresh={up.result ?? up.err} />
+      <ParcelIssuesPanel type={isSample ? "SAMPLE" : "INPUT"} />
       <Instructions heading={`${label} Upload Instruction`} items={items} />
     </UploadFrame>
   );

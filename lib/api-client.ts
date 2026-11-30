@@ -1068,6 +1068,13 @@ export type LegacyUploadResult = {
 };
 export type UploadTally = { value: string; count: number };
 export type UploadRefSummary = { total: number; specialities?: UploadTally[]; categories: UploadTally[]; classes: UploadTally[] };
+export type ParcelIssue = {
+  dispatchId: string; type: "SAMPLE" | "INPUT"; month: string; year: string; employeeCode: string; employeeName: string;
+  receivedDate: string | null; code: string; name: string; dispatchQty: number; receivedQty: number | null;
+  damagedQty: number; missingQty: number; excessQty: number; issueNote: string | null;
+  damagedPhotoIds: string[]; billPhotoIds: string[]; issueStatus: "OPEN" | "RESOLVED";
+  issueReportedAt: string | null; resolvedNote: string | null; resolvedAt: string | null; resolvedBy: string | null;
+};
 export type UploadLogRow = { id: string; fileName: string; uploadedAt: string; uploadedBy: string; read: number; inserted: number; updated: number; success: number; rejected: number; note: string; topReason: string; topReasonRows: number; hasNotUploaded: boolean };
 export type UploadResultTable = { columns: string[]; truncated: boolean; rows: { row: number; status: "Inserted" | "Updated" | "Rejected" | "Uploaded" | "Not uploaded"; reason: string; cells: string[] }[] };
 export type UploadGenCol = { label: string; mandatory: boolean; red?: boolean };
@@ -2660,6 +2667,20 @@ export const apiClient = {
   async slidesUpload(files: File[], fields: Record<string, string>) { return (await uploadForm<{ saved: { fileName: string; brand: string }[]; usage: { consumedBytes: number; remainingBytes: number } }>("/company/upload-tools/slides/upload", files.map((f) => ["files", f] as [string, File]), fields)).data; },
   slidesDelete(id: string) { return request<{ deleted: boolean }>(`/company/upload-tools/slides/${id}`, { method: "DELETE" }); },
   async slidesDownload(id: string, fileName: string) { return apiClient.downloadMisFile(`/company/upload-tools/slides/${id}/download`, {}, fileName); },
+  // Parcel issues reported by field reps on receive (short / damaged / extra).
+  dispatchIssues(status: "OPEN" | "RESOLVED" | "ALL", type?: "SAMPLE" | "INPUT") {
+    const qs = new URLSearchParams({ status, ...(type ? { type } : {}) }).toString();
+    return request<ParcelIssue[]>(`/company/dispatch-issues?${qs}`).then((r) => r.data);
+  },
+  async dispatchIssuePhotoUrl(id: string) {
+    const token = getToken();
+    const response = await fetchWithTimeout(`${API_BASE_URL}/company/dispatch-issues/photos/${encodeURIComponent(id)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }, 60000);
+    if (!response.ok) throw new Error("Photo could not be loaded");
+    return URL.createObjectURL(await response.blob());
+  },
+  resolveDispatchIssue(dispatchId: string, code: string, status: "OPEN" | "RESOLVED", note?: string) {
+    return request<{ ok: boolean }>(`/company/dispatch-issues/${encodeURIComponent(dispatchId)}/${encodeURIComponent(code)}`, { method: "PATCH", body: JSON.stringify({ status, note }) });
+  },
   uploadLog(key: string) { return request<UploadLogRow[]>(`/company/upload-tools/${key}/uploads`).then((r) => r.data); },
   uploadLogNotUploaded(key: string, id: string, fileName: string) { return apiClient.downloadMisFile(`/company/upload-tools/${key}/uploads/${id}/not-uploaded`, {}, `Not_Uploaded_List_${fileName.replace(/\.[^.]+$/, "")}.xlsx`); },
   uploadToolHistory(key: string) { return request<UploadHistoryRow[]>(`/company/upload-tools/${key}/history`); },

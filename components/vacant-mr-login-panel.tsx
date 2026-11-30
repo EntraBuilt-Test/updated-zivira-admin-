@@ -11,7 +11,7 @@ import { Eye, EyeOff } from "lucide-react";
 // employee, current and future. Pre-filling it here is applying that known
 // convention, not reading back anyone's actual stored password hash (which
 // stays a one-way bcrypt hash everywhere, exactly like Change Password).
-const DEFAULT_EMPLOYEE_PASSWORD = "Zivirachennai";
+const DEFAULT_EMPLOYEE_PASSWORD = "password";
 
 /**
  * Real "Vacant MR Login - Access" screen, matching sanpharma.info's
