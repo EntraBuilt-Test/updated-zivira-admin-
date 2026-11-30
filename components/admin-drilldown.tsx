@@ -50,7 +50,8 @@ import { DynamicAppLinkPanel } from "@/components/dynamic-app-link-panel";
 import { SlideUploadEDetailingPanel } from "@/components/slide-upload-edetailing-panel";
 import { HomepageImageUploadPanel } from "@/components/homepage-image-upload-panel";
 import { HomepageFieldForcewisePanel } from "@/components/homepage-fieldforcewise-panel";
-import { DespatchUploadPage, TargetUploadPage, SimpleUploadPage, ProductRateUploadPage, HolidayUploadPage } from "@/components/upload-tools-pages";
+import { DespatchUploadPage, TargetUploadPage, SimpleUploadPage, ProductRateUploadPage } from "@/components/upload-tools-pages";
+import { HrOnlyPanel } from "@/components/hr-only-panel";
 import { ListedDoctorUploadPage } from "@/components/listed-doctor-upload-page";
 import { SlideUploadPage } from "@/components/slide-upload-page";
 import { LeaveStatusPanel } from "@/components/leave-status-panel";
@@ -741,7 +742,7 @@ export function AdminDrilldown({ node, path }: { node: ZiviraTreeNode; path: str
   }
 
   if (pathStr.endsWith("division-options/upload/field-force")) {
-    return <SimpleUploadPage toolKey="field-force" />;
+    return <HrOnlyPanel title="Salesforce Upload" what="Uploading employees (Salesforce Upload)" />;
   }
 
   if (pathStr.endsWith("division-options/upload/stockist")) {
@@ -761,11 +762,11 @@ export function AdminDrilldown({ node, path }: { node: ZiviraTreeNode; path: str
   }
 
   if (pathStr.endsWith("division-options/upload/holiday-fixation")) {
-    return <HolidayUploadPage />;
+    return <HrOnlyPanel title="Holiday Fixation Bulk Upload" what="Holiday bulk upload" />;
   }
 
   if (pathStr.endsWith("division-options/upload/leave-bulk-upload")) {
-    return <SimpleUploadPage toolKey="leave-bulk-upload" />;
+    return <HrOnlyPanel title="Leave Upload" what="Leave bulk upload" />;
   }
 
   if (pathStr.endsWith("division-options/transaction-upload")) {

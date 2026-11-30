@@ -13,8 +13,8 @@ export function HrOnlyNotice({ onClose }: { onClose: () => void }) {
       <div style={{ background: "var(--panel)", borderRadius: 10, padding: 24, maxWidth: 420, width: "100%", boxShadow: "0 20px 25px -5px rgba(0,0,0,0.15)" }}>
         <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 700, color: "var(--ink)" }}>Employees are added in the HR app</h3>
         <p style={{ margin: "10px 0 0", fontSize: 14, color: "var(--muted)", lineHeight: 1.5 }}>
-          Adding, editing, resigning and resetting logins for employees is now done by HR in the HR portal
-          (menu: <strong>Field Force Employees</strong>). Admin can view the employee list and all reports.
+          Adding, editing, resigning, password changes and bulk uploads for employees are now done by HR in the HR portal
+          (<strong>Employee Directory</strong>). Admin can view the employee list and all reports.
         </p>
         <button type="button" className="button" style={{ marginTop: 18, width: "100%" }} onClick={onClose}>OK</button>
       </div>

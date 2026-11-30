@@ -1,5 +1,6 @@
 "use client";
 
+import { HrOnlyPanel } from "@/components/hr-only-panel";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api-client";
 import { GenericMasterTable } from "@/components/generic-master-table";
@@ -79,7 +80,7 @@ export function MasterScreen({ masterKey }: { masterKey: string }) {
 
   if (uiKind === "approvalQueue") return <ApprovalQueueTable masterKey={masterKey} />;
   if (uiKind === "reportFilter") return <ReportFilterView masterKey={masterKey} />;
-  if (uiKind === "changePassword") return <ChangePasswordPanel masterKey={masterKey} />;
+  if (uiKind === "changePassword") return <HrOnlyPanel title="Change Password" what="Changing an employee's password" />;
   if (uiKind === "vacantMrLogin") return <VacantMrLoginPanel masterKey={masterKey} />;
   if (uiKind === "vacantMrPermission") return <VacantMrPermissionPanel masterKey={masterKey} />;
   if (uiKind === "loginAsEmployee") return <LoginAsEmployeePanel masterKey={masterKey} />;
