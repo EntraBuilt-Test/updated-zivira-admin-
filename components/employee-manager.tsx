@@ -276,7 +276,7 @@ export function EmployeeManager() {
         </button>
       </div>
       <div style={{ margin: "0 0 12px", padding: "10px 14px", borderRadius: 8, background: "#fff7ed", border: "1px solid #fdba74", color: "#9a3412", fontSize: 13 }}>
-        <strong>View only.</strong> Adding, editing, resigning, password changes, login reset and the employee / leave / holiday Excel uploads are now done by HR in the HR portal (Employee Directory).
+        <strong>View only.</strong> Adding, editing, resigning and the employee / leave / holiday Excel uploads are now done by HR in the HR portal (Employee Directory). Passwords can be changed in Options → Change Password.
       </div>
       {notice && (
         <div style={{ margin: "8px 0", padding: "8px 12px", borderRadius: 8, background: "#ecfdf5", border: "1px solid #6ee7b7", color: "#065f46", fontSize: 13, display: "flex", justifyContent: "space-between", gap: 12 }}>

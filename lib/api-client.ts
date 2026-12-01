@@ -2667,6 +2667,16 @@ export const apiClient = {
   async slidesUpload(files: File[], fields: Record<string, string>) { return (await uploadForm<{ saved: { fileName: string; brand: string }[]; usage: { consumedBytes: number; remainingBytes: number } }>("/company/upload-tools/slides/upload", files.map((f) => ["files", f] as [string, File]), fields)).data; },
   slidesDelete(id: string) { return request<{ deleted: boolean }>(`/company/upload-tools/slides/${id}`, { method: "DELETE" }); },
   async slidesDownload(id: string, fileName: string) { return apiClient.downloadMisFile(`/company/upload-tools/slides/${id}/download`, {}, fileName); },
+  // Change Password (same as HR): login status, change with old password, reset to standard.
+  employeeLoginStatus(employeeCode: string) {
+    return request<{ employeeCode: string; username: string; hasLogin: boolean; active: boolean; isStandardPassword: boolean; currentPassword: string | null }>(`/company/employees/${encodeURIComponent(employeeCode)}/login-status`);
+  },
+  changeEmployeePassword(employeeCode: string, oldPassword: string, newPassword: string) {
+    return request<{ success?: boolean }>("/company/masters/optionsChangePassword/action/reset", { method: "POST", body: JSON.stringify({ employeeCode, oldPassword, newPassword }) });
+  },
+  resetEmployeeLogin(employeeCode: string) {
+    return request<{ username: string; password: string; created: boolean }>(`/company/employees/${encodeURIComponent(employeeCode)}/reset-login`, { method: "POST" });
+  },
   // Parcel issues reported by field reps on receive (short / damaged / extra).
   dispatchIssues(status: "OPEN" | "RESOLVED" | "ALL", type?: "SAMPLE" | "INPUT") {
     const qs = new URLSearchParams({ status, ...(type ? { type } : {}) }).toString();
