@@ -210,7 +210,9 @@ export function GenericMasterTable({
         // was reported showing), the records are joined into flat row
         // objects here, once, up front — the same stockistCode key both
         // collections already share.
-        const seenKeys = new Set<string>();
+        // Jan 2027 (HR): columns not used on this screen (and not in its import template)
+        const HIDDEN_STOCKIST = new Set(["licenseNo", "pinCode", "pincode", "city", "pin", "contactPerson", "expiryDate"]);
+        const seenKeys = new Set<string>(HIDDEN_STOCKIST);
         const uniqueFields: any[] = [];
         for (const f of smRes.data.fields) {
           if (f.key === "status" || seenKeys.has(f.key)) continue;
