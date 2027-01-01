@@ -234,7 +234,8 @@ export function AdminDrilldown({ node, path }: { node: ZiviraTreeNode; path: str
   }
 
   if (pathStr === "division-dashboard/division-navigation-tabs/division-master/doctor/stockist-master") {
-    return <GenericMasterTable masterKey="doctorStockistCombined" />;
+    // Jan 2027 -- Import button (Excel / CSV -> review grid -> Import Data)
+    return <GenericMasterTable masterKey="doctorStockistCombined" showImportButton />;
   }
 
   if (pathStr.endsWith("stockist-details/stockist-master") || pathStr.endsWith("stockist-details/stockist master")) {
