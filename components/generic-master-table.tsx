@@ -213,7 +213,7 @@ export function GenericMasterTable({
         // Jan 2027 (HR): columns not used on this screen (and not in its import template)
         // one Pin Code is kept (pinCode); the duplicate "Pincode" and the Address tab's "PIN" are hidden
         // Address / DL No now live on the stockist itself; the Contact tab's "Email" is the same as "Email Address"
-        const HIDDEN_STOCKIST = new Set(["licenseNo", "pincode", "city", "pin", "contactPerson", "expiryDate", "email"]);
+        const HIDDEN_STOCKIST = new Set(["licenseNo", "pincode", "city", "pin", "contactPerson", "expiryDate", "email", "mobile"]);
         const seenKeys = new Set<string>(HIDDEN_STOCKIST);
         const uniqueFields: any[] = [];
         for (const f of smRes.data.fields) {
@@ -256,7 +256,7 @@ export function GenericMasterTable({
           if (!merged.address) merged.address = addr.address ?? "";
           if (!merged.drugLicense) merged.drugLicense = lic.drugLicense ?? "";
           if (!merged.emailAddress) merged.emailAddress = cont.email ?? "";
-          if (!merged.contactPerson1) merged.contactPerson1 = cont.contactPerson ?? "";
+          if (!merged.contactNumber) merged.contactNumber = cont.mobile ?? "";
           if (!merged.pinCode) merged.pinCode = row.pincode || addr.pin || "";
           return merged;
         });
