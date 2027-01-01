@@ -211,7 +211,9 @@ export function GenericMasterTable({
         // objects here, once, up front — the same stockistCode key both
         // collections already share.
         // Jan 2027 (HR): columns not used on this screen (and not in its import template)
-        const HIDDEN_STOCKIST = new Set(["licenseNo", "pinCode", "pincode", "city", "pin", "contactPerson", "expiryDate"]);
+        // one Pin Code is kept (pinCode); the duplicate "Pincode" and the Address tab's "PIN" are hidden
+        // Address / DL No now live on the stockist itself; the Contact tab's "Email" is the same as "Email Address"
+        const HIDDEN_STOCKIST = new Set(["licenseNo", "pincode", "city", "pin", "contactPerson", "expiryDate", "email"]);
         const seenKeys = new Set<string>(HIDDEN_STOCKIST);
         const uniqueFields: any[] = [];
         for (const f of smRes.data.fields) {
@@ -244,13 +246,20 @@ export function GenericMasterTable({
         const contByCode = byCode(contRecords.data);
         const hqByCode = byCode(hqRecords.data);
         const licByCode = byCode(licRecords.data);
-        rowsData = smRecords.data.map((row) => ({
-          ...(addrByCode.get(String(row.stockistCode)) ?? {}),
-          ...(contByCode.get(String(row.stockistCode)) ?? {}),
-          ...(hqByCode.get(String(row.stockistCode)) ?? {}),
-          ...(licByCode.get(String(row.stockistCode)) ?? {}),
-          ...row // stockistMaster's own fields always win over any sub-tab field with the same key
-        }));
+        rowsData = smRecords.data.map((row) => {
+          const code = String(row.stockistCode);
+          const addr: any = addrByCode.get(code) ?? {};
+          const cont: any = contByCode.get(code) ?? {};
+          const lic: any = licByCode.get(code) ?? {};
+          const merged: any = { ...addr, ...cont, ...(hqByCode.get(code) ?? {}), ...lic, ...row }; // stockistMaster's own fields win
+          // older stockists kept these only in the sub-tabs — show them until the stockist is re-saved
+          if (!merged.address) merged.address = addr.address ?? "";
+          if (!merged.drugLicense) merged.drugLicense = lic.drugLicense ?? "";
+          if (!merged.emailAddress) merged.emailAddress = cont.email ?? "";
+          if (!merged.contactPerson1) merged.contactPerson1 = cont.contactPerson ?? "";
+          if (!merged.pinCode) merged.pinCode = row.pincode || addr.pin || "";
+          return merged;
+        });
       } else if (masterKey === "doctorMaster") {
         const [
           docRes, classRes, mapRes, addlRes, 
